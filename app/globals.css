@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ===== Loftly Design Tokens (CSS) =====
+   Mirror of design-tokens.json. Semantic, Figma-ready. */
+
+:root {
+  /* Canvas & surfaces */
+  --color-canvas: #09090B;
+  --color-surface-elevated: #121215;
+  --color-surface-card: #18181B;
+
+  /* Borders */
+  --color-border-hairline: rgba(255, 255, 255, 0.08);
+  --color-border-top-highlight: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --color-text-primary: #FAFAFA;
+  --color-text-secondary: #A1A1AA;
+
+  /* Accents */
+  --color-accent-amber: #FACC15;
+  --color-accent-cyan: #38BDF8;
+  --color-accent-rose: #F43F5E;
+  --color-accent-emerald: #10B981;
+
+  /* Elevation / shadows */
+  --elevation-1: 0 1px 2px 0 rgba(0, 0, 0, 0.30);
+  --elevation-2: 0 4px 6px -1px rgba(0, 0, 0, 0.30), 0 2px 4px -1px rgba(0, 0, 0, 0.18);
+  --elevation-3: 0 10px 15px -3px rgba(0, 0, 0, 0.35), 0 4px 6px -2px rgba(0, 0, 0, 0.22);
+  --elevation-glow: 0 0 24px rgba(56, 189, 248, 0.10);
+
+  /* Typography */
+  --font-sans: var(--font-plus-jakarta-sans);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+  --tracking-tighter: -0.03em;
+  --line-tight: 1.2;
+
+  /* Border */
+  --border-hairline: 1px;
+
+  /* Semantic aliases */
+  --background: var(--color-canvas);
+  --foreground: var(--color-text-primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Semantic colors */
+  --color-canvas: var(--color-canvas);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-card: var(--color-surface-card);
+  --color-border-hairline: var(--color-border-hairline);
+  --color-border-top-highlight: var(--color-border-top-highlight);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-accent-amber: var(--color-accent-amber);
+  --color-accent-cyan: var(--color-accent-cyan);
+  --color-accent-rose: var(--color-accent-rose);
+  --color-accent-emerald: var(--color-accent-emerald);
+
+  /* Elevation */
+  --elevation-1: var(--elevation-1);
+  --elevation-2: var(--elevation-2);
+  --elevation-3: var(--elevation-3);
+  --elevation-glow: var(--elevation-glow);
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  /* Tracking */
+  --tracking-tighter: var(--tracking-tighter);
+  --line-tight: var(--line-tight);
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-feature-settings: "cv01", "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline border utility with top-edge highlight */
+.border-card {
+  border: var(--border-hairline) solid var(--color-border-hairline);
+  border-top: var(--border-hairline) solid var(--color-border-top-highlight);
+  box-shadow: var(--elevation-1);
+}
+
+.surface-card {
+  background: var(--color-surface-card);
+}
+
+.surface-elevated {
+  background: var(--color-surface-elevated);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.pretty {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
